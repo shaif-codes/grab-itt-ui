@@ -3,6 +3,7 @@ import {
   Text,
   StyleSheet,
   ScrollView,
+  TouchableOpacity,
 } from "react-native";
 import { colors, typography, spacing } from "../constants";
 import { Ionicons } from "@expo/vector-icons";
@@ -10,8 +11,16 @@ import Header from "@components/Header";
 import MenuItem from "@/components/MenuItem";
 import Button from "@/components/Button";
 import { BUTTONS } from "@/constants/button";
+import { ProfileScreenNavigationProp } from "../types/navigation";
 
-export default function ProfileScreen() {
+interface ProfileScreenProps {
+  navigation: ProfileScreenNavigationProp;
+}
+
+export default function ProfileScreen({ navigation }: ProfileScreenProps) {
+  const handleNotificationDemo = () => {
+    (navigation as any).navigate('NotificationDemo');
+  };
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* Header */}
@@ -33,6 +42,21 @@ export default function ProfileScreen() {
         <MenuItem icon="person-outline" title="Personal Information" />
         <MenuItem icon="location-outline" title="Delivery Address" />
         <MenuItem icon="card-outline" title="Payment Methods" />
+        <TouchableOpacity 
+          style={styles.demoSection}
+          onPress={handleNotificationDemo}
+        >
+          <View style={styles.demoContent}>
+            <View style={styles.demoIconContainer}>
+              <Ionicons name="notifications-circle" size={32} color={colors.primary} />
+            </View>
+            <View style={styles.demoText}>
+              <Text style={styles.demoTitle}>Push Notifications Demo</Text>
+              <Text style={styles.demoSubtitle}>Test push notifications</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.text.secondary} />
+          </View>
+        </TouchableOpacity>
         <MenuItem icon="notifications-outline" title="Notifications" />
         <MenuItem icon="help-circle-outline" title="Help & Support" />
         <MenuItem icon="information-circle-outline" title="About" />
@@ -144,5 +168,33 @@ const styles = StyleSheet.create({
   logoutText: {
     ...typography.textStyles.button,
     color: colors.text.error,
+  },
+  demoSection: {
+    backgroundColor: colors.primary + '10',
+    borderRadius: spacing.borderRadius.lg,
+    padding: spacing.padding.md,
+    marginBottom: spacing.padding.sm,
+    borderWidth: 2,
+    borderColor: colors.primary + '30',
+  },
+  demoContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  demoIconContainer: {
+    marginRight: spacing.padding.md,
+  },
+  demoText: {
+    flex: 1,
+  },
+  demoTitle: {
+    ...typography.textStyles.cardTitle,
+    color: colors.primary,
+    fontWeight: '700',
+    marginBottom: spacing.xs,
+  },
+  demoSubtitle: {
+    ...typography.textStyles.caption,
+    color: colors.text.secondary,
   },
 });

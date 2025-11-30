@@ -9,6 +9,7 @@ import ProductDetail from "../screens/ProductDetail";
 import CartScreen from "../screens/CartScreen";
 import SearchScreen from "../screens/SearchScreen";
 import NotificationsScreen from "../screens/NotificationsScreen";
+import NotificationDemoScreen from "../screens/NotificationDemoScreen";
 import { NavigationContainer } from "@react-navigation/native";
 import { RootTabParamList, RootStackParamList } from "../types/navigation";
 import { colors, typography, spacing } from "../constants";
@@ -98,6 +99,7 @@ export default function HomeNav() {
         <Stack.Screen name="Cart" component={CartScreen} />
         <Stack.Screen name="Search" component={SearchScreen} />
         <Stack.Screen name="Notifications" component={NotificationsScreen} />
+        <Stack.Screen name="NotificationDemo" component={NotificationDemoScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

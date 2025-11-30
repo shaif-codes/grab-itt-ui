@@ -18,6 +18,7 @@ export type RootStackParamList = {
   Cart: undefined;
   Search: undefined;
   Notifications: undefined;
+  NotificationDemo: undefined;
 };
 
 export type HomeScreenNavigationProp = BottomTabNavigationProp<RootTabParamList, 'Home'>;
